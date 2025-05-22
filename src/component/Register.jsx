@@ -4,8 +4,8 @@ import { toast, Toaster } from "react-hot-toast";
 import { AuthContex } from "../Provider/AuthProvider";
 
 const Register = () => {
-  const { register } = use(AuthContex);
-  const [error, setError] = useState("");
+  const { register, profileUpdate } = use(AuthContex);
+  const [error, setError, setUser] = useState("");
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -29,6 +29,18 @@ const Register = () => {
         console.log(result);
         setError("");
         toast.success(`🎉 Welcome, ${name}! You are registered.`);
+
+        const userData = result.user;
+
+        // Update profile
+        profileUpdate({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...userData, displayName: name, photoURL: photo });
+            // navigate("/");
+          })
+          .catch((error) => {
+            console.log(error);
+          });
       })
       .catch((err) => {
         console.log(err);

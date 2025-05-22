@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { AuthContex } from "../Provider/AuthProvider";
 
 const Navber = () => {
-  const {user, logout}= use(AuthContex)
+  const { user, logout } = use(AuthContex);
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
@@ -15,9 +15,9 @@ const Navber = () => {
   };
 
   // logout
-  const handleLogout=()=>{
-    logout()
-  }
+  const handleLogout = () => {
+    logout();
+  };
 
   return (
     <header className="bg-gradient-to-r from-green-100 via-green-200 to-green-300 shadow-lg sticky top-0 z-50">
@@ -67,15 +67,26 @@ const Navber = () => {
             </span>
           </button>
 
+          {user && (
+            <div className="relative group">
+              <img
+                className="rounded-full w-9 cursor-pointer"
+                src={user.photoURL}
+                alt="User"
+              />
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2 py-1 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                {user.displayName}
+              </div>
+            </div>
+          )}
+
           {/* Login */}
           <Link
-          onClick={handleLogout}
+            onClick={handleLogout}
             to="/auth/login"
             className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl shadow-md transition duration-300"
           >
-            {
-              user? "Logout":"Login"
-            }
+            {user ? "Logout" : "Login"}
           </Link>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import React, { use } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate, } from "react-router";
 import { AuthContex } from "../Provider/AuthProvider";
+import { FcGoogle } from "react-icons/fc";
 import { toast, Toaster } from "react-hot-toast";
 
 const Login = () => {
   const { login, googleLogin, user } = use(AuthContex);
+  const navigate= useNavigate()
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -18,7 +20,7 @@ const Login = () => {
             console.log(result)
             toast.success(`🎉 Welcome, Youre login complete.`);
             form.reset()
-
+            navigate('/')
         })
         .catch(err=>{
             console.log(err)
@@ -33,6 +35,7 @@ const Login = () => {
             .then(result=> {
                 console.log(result)
                 toast.success(`🎉 Google login complete.`)
+                navigate('/')
             })
             .catch(err=>{
                 console.log(err)
@@ -72,24 +75,24 @@ const Login = () => {
 
           <button
             type="submit"
-            className="mt-4 bg-white text-purple-600 font-semibold py-2 rounded-xl hover:bg-purple-200 transition duration-300 shadow-md"
+            className="mt-4 cursor-pointer bg-white text-purple-600 font-semibold py-2 rounded-xl hover:bg-purple-200 transition duration-300 shadow-md"
           >
             Login
           </button>
         </form>
         <div className="text-center">
-          <button onClick={handleGoogleLogin} className="btn my-3">
-            google
+          <button onClick={handleGoogleLogin} className="cursor-pointer my-3">
+            <FcGoogle size={30}/>
           </button>
         </div>
 
-        <p className="mt-6 text-sm text-white text-center">
+        <p className="mt-6 text-sm text-white text-center ">
           Don’t have an account?{" "}
           <Link
             to={"/auth/register"}
             className="underline cursor-pointer hover:text-purple-200"
           >
-            Register
+            SignUp
           </Link>
         </p>
       </div>
