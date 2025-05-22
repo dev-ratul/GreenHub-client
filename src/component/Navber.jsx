@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { Link } from "react-router";
+import { AuthContex } from "../Provider/AuthProvider";
 
 const Navber = () => {
+  const {user, logout}= use(AuthContex)
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
@@ -11,6 +13,11 @@ const Navber = () => {
   const toggleTheme = () => {
     setTheme(theme === "light" ? "synthwave" : "light");
   };
+
+  // logout
+  const handleLogout=()=>{
+    logout()
+  }
 
   return (
     <header className="bg-gradient-to-r from-green-100 via-green-200 to-green-300 shadow-lg sticky top-0 z-50">
@@ -62,10 +69,13 @@ const Navber = () => {
 
           {/* Login */}
           <Link
+          onClick={handleLogout}
             to="/auth/login"
             className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl shadow-md transition duration-300"
           >
-            Login
+            {
+              user? "Logout":"Login"
+            }
           </Link>
         </div>
       </div>

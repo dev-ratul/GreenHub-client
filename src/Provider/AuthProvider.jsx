@@ -1,5 +1,5 @@
-import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
-import React, { createContext } from 'react';
+import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import React, { createContext, useEffect, useState } from 'react';
 import { app } from '../Firebase/firebase.config';
 import { GoogleAuthProvider } from 'firebase/auth/web-extension';
 
@@ -8,6 +8,7 @@ const auth= getAuth(app)
 
 
 const AuthProvider = ({children}) => {
+    const [user, setUser]= useState(null)
     const provider= new GoogleAuthProvider()
 
     // register
@@ -24,14 +25,35 @@ const AuthProvider = ({children}) => {
     const googleLogin=()=>{
         return signInWithPopup(auth, provider)
     }
+
+    // onStateChange
+    useEffect(()=>{
+        const unSubscribe=
+            onAuthStateChanged(auth, (currectUser)=>
+            {
+                setUser(currectUser)
+                // setLoading(false)
+            }
+            )
+        
+        return ()=>{
+            unSubscribe()
+        }
+    },[])
+    
+    // logout
+    const logout=()=>{
+        return signOut(auth)
+    }
     
 
     const authData={
         register,
         login,
         googleLogin,
-        
-
+        user,
+        setUser,
+        logout
     }
 
     return <AuthContex value={authData}>{children}</AuthContex>

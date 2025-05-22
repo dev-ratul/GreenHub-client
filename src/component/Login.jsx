@@ -4,7 +4,7 @@ import { AuthContex } from "../Provider/AuthProvider";
 import { toast, Toaster } from "react-hot-toast";
 
 const Login = () => {
-  const { login, googleLogin } = use(AuthContex);
+  const { login, googleLogin, user } = use(AuthContex);
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -28,7 +28,7 @@ const Login = () => {
   };
   
 
-    const handlegoogleLogin = () => {
+    const handleGoogleLogin = () => {
         googleLogin()
             .then(result=> {
                 console.log(result)
@@ -78,7 +78,7 @@ const Login = () => {
           </button>
         </form>
         <div className="text-center">
-          <button onClick={handlegoogleLogin} className="btn my-3">
+          <button onClick={handleGoogleLogin} className="btn my-3">
             google
           </button>
         </div>
