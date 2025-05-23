@@ -9,6 +9,7 @@ import Login from "../component/Login";
 import Register from "../component/Register";
 import ShareAGardenTips from "../component/ShareAGardenTips";
 import BrowserTips from "../component/BrowserTips";
+import TipsDetailPage from "../pages/TipsDetailPage";
 
 const route = createBrowserRouter([
   // 1st
@@ -61,10 +62,16 @@ const route = createBrowserRouter([
   },
   // 5th
   {
-    path: '/browser-tips',
+    path: "/browser-tips",
     element: <BrowserTips></BrowserTips>,
-    loader: ()=> fetch('http://localhost:3000/tips')
-  }
+    loader: () => fetch("http://localhost:3000/tips"),
+  },
+  // 6th
+  {
+    path: "/tips-detail-page/:id",
+    element: <TipsDetailPage></TipsDetailPage>,
+    loader: () => fetch("http://localhost:3000/tips"),
+  },
 ]);
 
 export default route;
