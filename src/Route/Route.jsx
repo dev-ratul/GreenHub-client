@@ -10,6 +10,7 @@ import Register from "../component/Register";
 import ShareAGardenTips from "../component/ShareAGardenTips";
 import BrowserTips from "../component/BrowserTips";
 import TipsDetailPage from "../pages/TipsDetailPage";
+import PrivateRoute from "../Provider/PrivateRoute";
 
 const route = createBrowserRouter([
   // 1st
@@ -44,6 +45,7 @@ const route = createBrowserRouter([
   {
     path: "/exploreGardenars",
     element: <ExploreGarden></ExploreGarden>,
+    loader: ()=>fetch('http://localhost:3000/tips')
   },
   //  4th
   {
@@ -69,9 +71,10 @@ const route = createBrowserRouter([
   // 6th
   {
     path: "/tips-detail-page/:id",
-    element: <TipsDetailPage></TipsDetailPage>,
+    element: <PrivateRoute><TipsDetailPage></TipsDetailPage></PrivateRoute>,
     loader: () => fetch("http://localhost:3000/tips"),
   },
+ 
 ]);
 
 export default route;

@@ -1,16 +1,17 @@
 import React from 'react';
-import Header from './Header';
+import { useLoaderData } from 'react-router';
+import Navber from "./Navber";
+
 
 const ExploreGarden = () => {
+    const data= useLoaderData()
     return (
         <div>
-            <header>
-                <Header></Header>
-            </header>
-            <main>
-                <h1>explore</h1>
-            </main>
-        </div>
+      <header>
+        <Navber></Navber>
+      </header>
+      
+    </div>
     );
 };
 
