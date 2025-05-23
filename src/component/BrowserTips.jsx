@@ -12,13 +12,13 @@ const BrowserTips = () => {
       <header>
         <Navber></Navber>
       </header>
-      <main className="max-w-[90%] mx-auto my-10">
+      <main className="max-w-[90%] mx-auto my-5">
         {/* Stylish Header Section */}
         <div className="text-center p-10 rounded-xl bg-gradient-to-r from-lime-100 via-green-50 to-lime-100 shadow-inner border border-lime-300 mb-8">
           <div className="flex justify-center items-center gap-3 mb-4">
             <WiDayHail className="text-green-600 text-4xl animate-spin-slow" />
             <h2 className="text-4xl font-extrabold text-green-800 drop-shadow-sm tracking-tight">
-              Pro Gardening Tips 💡
+              Public Gardening Tips 💡
             </h2>
           </div>
           <p className="text-gray-600 text-sm italic">

@@ -45,7 +45,7 @@ const route = createBrowserRouter([
   {
     path: "/exploreGardenars",
     element: <ExploreGarden></ExploreGarden>,
-    loader: ()=>fetch('http://localhost:3000/tips')
+    loader: ()=>fetch('http://localhost:3000/all-tips')
   },
   //  4th
   {

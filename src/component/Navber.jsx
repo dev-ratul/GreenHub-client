@@ -5,6 +5,7 @@ import { AuthContex } from "../Provider/AuthProvider";
 const Navber = () => {
   const { user, logout } = useContext(AuthContex);
   const [theme, setTheme] = useState("light");
+  const [menuOpen, setMenuOpen] = useState(false);  // মোবাইল মেনু টগল
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -18,6 +19,10 @@ const Navber = () => {
     logout();
   };
 
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
   return (
     <header className="bg-gradient-to-r from-green-100 via-green-200 to-green-300 shadow-lg sticky top-0 z-50">
       <div className="navbar container mx-auto px-4 py-3 flex items-center justify-between text-green-900 font-semibold">
@@ -25,11 +30,12 @@ const Navber = () => {
         <Link
           to="/"
           className="text-2xl font-extrabold tracking-wide text-green-800 hover:text-green-900 transition-all duration-200"
+          onClick={() => setMenuOpen(false)} // ক্লিক করলে মেনু বন্ধ হবে
         >
           🌿 GreenHub
         </Link>
 
-        {/* Menu */}
+        {/* Desktop Menu */}
         <nav className="hidden lg:flex">
           <ul className="flex gap-6 text-[16px]">
             <li>
@@ -99,8 +105,42 @@ const Navber = () => {
           </ul>
         </nav>
 
+        {/* মোবাইল মেনু টগল বাটন */}
+        <button
+          className="lg:hidden p-2 rounded-md text-green-900 hover:bg-green-200"
+          onClick={toggleMenu}
+          aria-label="Toggle Menu"
+        >
+          {/* হ্যামবার্গার আইকন */}
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {menuOpen ? (
+              // Close icon
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            ) : (
+              // Hamburger icon
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            )}
+          </svg>
+        </button>
+
         {/* Right side */}
-        <div className="flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           {/* Theme toggle */}
           <button
             onClick={toggleTheme}
@@ -138,6 +178,108 @@ const Navber = () => {
           </Link>
         </div>
       </div>
+
+      {/* Mobile menu (small screens) */}
+      {menuOpen && (
+        <nav className="lg:hidden bg-green-100 border-t border-green-300">
+          <ul className="flex flex-col gap-3 p-4 text-green-900 font-semibold">
+            <li>
+              <NavLink
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  isActive
+                    ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                    : "hover:text-green-700 transition"
+                }
+              >
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/exploreGardenars"
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  isActive
+                    ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                    : "hover:text-green-700 transition"
+                }
+              >
+                Explore Gardeners
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/browser-tips"
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  isActive
+                    ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                    : "hover:text-green-700 transition"
+                }
+              >
+                Browse Tips
+              </NavLink>
+            </li>
+            {user && (
+              <>
+                <li>
+                  <NavLink
+                    to="/share-tip"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) =>
+                      isActive
+                        ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                        : "hover:text-green-700 transition"
+                    }
+                  >
+                    Share a Garden Tip
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/my-tips"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) =>
+                      isActive
+                        ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                        : "hover:text-green-700 transition"
+                    }
+                  >
+                    My Tips
+                  </NavLink>
+                </li>
+              </>
+            )}
+            <li>
+              <button
+                onClick={() => {
+                  toggleTheme();
+                  setMenuOpen(false);
+                }}
+                className="mt-2 w-full bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl shadow-md transition duration-300"
+              >
+                Toggle Theme {theme === "synthwave" ? "🌙" : "☀️"}
+              </button>
+            </li>
+            <li>
+              <Link
+                onClick={() => {
+                  if (user) {
+                    handleLogout();
+                  }
+                  setMenuOpen(false);
+                }}
+                to={user ? "/auth/login" : "/auth/login"}
+                className="w-full block bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl shadow-md transition duration-300 text-center"
+              >
+                {user ? "Logout" : "Login"}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 };
