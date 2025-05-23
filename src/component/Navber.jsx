@@ -1,9 +1,9 @@
-import React, { use, useEffect, useState } from "react";
-import { Link } from "react-router";
+import React, { useEffect, useState, useContext } from "react";
+import { NavLink, Link } from "react-router";
 import { AuthContex } from "../Provider/AuthProvider";
 
 const Navber = () => {
-  const { user, logout } = use(AuthContex);
+  const { user, logout } = useContext(AuthContex);
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
@@ -14,7 +14,6 @@ const Navber = () => {
     setTheme(theme === "light" ? "synthwave" : "light");
   };
 
-  // logout
   const handleLogout = () => {
     logout();
   };
@@ -34,20 +33,69 @@ const Navber = () => {
         <nav className="hidden lg:flex">
           <ul className="flex gap-6 text-[16px]">
             <li>
-              <Link to="/">Home</Link>
+              <NavLink
+                to="/"
+                className={({ isActive }) =>
+                  isActive
+                    ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                    : "hover:text-green-700 transition"
+                }
+              >
+                Home
+              </NavLink>
             </li>
             <li>
-              <Link to="/exploreGardenars">Explore Gardeners</Link>
+              <NavLink
+                to="/exploreGardenars"
+                className={({ isActive }) =>
+                  isActive
+                    ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                    : "hover:text-green-700 transition"
+                }
+              >
+                Explore Gardeners
+              </NavLink>
             </li>
             <li>
-              <Link to="/tips">Browse Tips</Link>
+              <NavLink
+                to="/browser-tips"
+                className={({ isActive }) =>
+                  isActive
+                    ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                    : "hover:text-green-700 transition"
+                }
+              >
+                Browse Tips
+              </NavLink>
             </li>
-            <li>
-              <Link to="/share-tip">Share a Garden Tip</Link>
-            </li>
-            <li>
-              <Link to="/my-tips">My Tips</Link>
-            </li>
+            {user && (
+              <>
+                <li>
+                  <NavLink
+                    to="/share-tip"
+                    className={({ isActive }) =>
+                      isActive
+                        ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                        : "hover:text-green-700 transition"
+                    }
+                  >
+                    Share a Garden Tip
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/my-tips"
+                    className={({ isActive }) =>
+                      isActive
+                        ? "border-b-2 border-green-800 pb-1 text-green-900 font-semibold"
+                        : "hover:text-green-700 transition"
+                    }
+                  >
+                    My Tips
+                  </NavLink>
+                </li>
+              </>
+            )}
           </ul>
         </nav>
 
@@ -67,23 +115,23 @@ const Navber = () => {
             </span>
           </button>
 
-          {user && (
+          {/* User info & logout/login */}
+          {user && user.photoURL ? (
             <div className="relative group">
               <img
                 className="rounded-full w-9 cursor-pointer"
                 src={user.photoURL}
                 alt="User"
               />
-              <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2 py-1 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2 py-1 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                 {user.displayName}
               </div>
             </div>
-          )}
+          ) : null}
 
-          {/* Login */}
           <Link
-            onClick={handleLogout}
-            to="/auth/login"
+            onClick={user ? handleLogout : undefined}
+            to={user ? "/auth/login" : "/auth/login"}
             className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl shadow-md transition duration-300"
           >
             {user ? "Logout" : "Login"}

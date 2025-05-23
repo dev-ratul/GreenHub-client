@@ -7,7 +7,8 @@ import ExploreGarden from "../component/ExploreGarden";
 import AuthLayout from "../Layout/AuthLayout";
 import Login from "../component/Login";
 import Register from "../component/Register";
-
+import ShareAGardenTips from "../component/ShareAGardenTips";
+import BrowserTips from "../component/BrowserTips";
 
 const route = createBrowserRouter([
   // 1st
@@ -33,25 +34,36 @@ const route = createBrowserRouter([
       },
     ],
   },
-  //   2nd
+  // 2nd
+  {
+    path: "/share-tip",
+    element: <ShareAGardenTips></ShareAGardenTips>,
+  },
+  //   3rd
   {
     path: "/exploreGardenars",
     element: <ExploreGarden></ExploreGarden>,
   },
-  //  3rd
+  //  4th
   {
-    path: '/auth',
+    path: "/auth",
     element: <AuthLayout></AuthLayout>,
-    children:[
-        {
-            path: '/auth/login',
-            element: <Login></Login>
-        },
-        {
-            path: '/auth/register',
-            element: <Register></Register>
-        }
-    ]
+    children: [
+      {
+        path: "/auth/login",
+        element: <Login></Login>,
+      },
+      {
+        path: "/auth/register",
+        element: <Register></Register>,
+      },
+    ],
+  },
+  // 5th
+  {
+    path: '/browser-tips',
+    element: <BrowserTips></BrowserTips>,
+    loader: ()=> fetch('http://localhost:3000/tips')
   }
 ]);
 
