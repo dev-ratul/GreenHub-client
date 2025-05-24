@@ -11,6 +11,8 @@ import ShareAGardenTips from "../component/ShareAGardenTips";
 import BrowserTips from "../component/BrowserTips";
 import TipsDetailPage from "../pages/TipsDetailPage";
 import PrivateRoute from "../Provider/PrivateRoute";
+import MyTips from "../component/MyTips";
+import EditPage from "../pages/EditPage";
 
 const route = createBrowserRouter([
   // 1st
@@ -74,6 +76,18 @@ const route = createBrowserRouter([
     element: <PrivateRoute><TipsDetailPage></TipsDetailPage></PrivateRoute>,
     loader: () => fetch("http://localhost:3000/tips"),
   },
+  // 7th
+  {
+    path: '/my-tips',
+    element: <MyTips></MyTips>,
+    loader: ()=> fetch('http://localhost:3000/all-tips')
+  },
+  // 8th
+  {
+    path: '/edit/:id',
+    element:<EditPage></EditPage>,
+    loader: ()=> fetch('http://localhost:3000/all-tips')
+  }
  
 ]);
 
