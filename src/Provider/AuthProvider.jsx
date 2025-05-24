@@ -8,6 +8,7 @@ const auth= getAuth(app)
 
 
 const AuthProvider = ({children}) => {
+    const[loading, setLoading]= useState(true)
     const [user, setUser]= useState(null)
     const provider= new GoogleAuthProvider()
 
@@ -32,7 +33,7 @@ const AuthProvider = ({children}) => {
             onAuthStateChanged(auth, (currectUser)=>
             {
                 setUser(currectUser)
-                // setLoading(false)
+                setLoading(false)
             }
             )
         
@@ -53,6 +54,7 @@ const AuthProvider = ({children}) => {
     
 
     const authData={
+        loading,
         register,
         login,
         googleLogin,

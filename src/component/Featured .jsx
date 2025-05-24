@@ -4,7 +4,7 @@ import { NavLink, Outlet } from "react-router"; // ✅ fixed router-dom import
 const Featured = () => {
   return (
     <div className="p-10 bg-green-50">
-      <header className="flex justify-center gap-10 bg-green-400 p-5 rounded-2xl">
+      <header className="flex flex-col md:flex-row justify-center items-center gap-10 bg-green-400 p-5 rounded-2xl">
         <NavLink
           to=""
           end
@@ -27,24 +27,24 @@ const Featured = () => {
           Top Trending Tips
         </NavLink>
         <NavLink
-          to=""
+          to="/gardeninggtools-section"
           className={({ isActive }) =>
             isActive
               ? "text-white font-bold underline decoration-2 underline-offset-4 pb-1"
               : "text-white  underline-offset-2 pb-1"
           }
         >
-          Top Trending Tips
+          GardeningToolsSection
         </NavLink>
         <NavLink
-          to=""
+          to="/Workshops-section"
           className={({ isActive }) =>
             isActive
               ? "text-white font-bold underline decoration-2 underline-offset-4 pb-1"
               : "text-white  underline-offset-2 pb-1"
           }
         >
-          Top Trending Tips
+          WorkshopsSection
         </NavLink>
       </header>
       <main>

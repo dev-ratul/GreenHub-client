@@ -1,11 +1,16 @@
 import React, { use } from 'react';
 import { AuthContex } from './AuthProvider';
 import { Navigate, useLocation } from 'react-router';
+import Loading from '../pages/Loading';
 
 const PrivateRoute = ({children}) => {
 
-    const {user}= use(AuthContex)
+    const {user, loading}= use(AuthContex)
     const location= useLocation()
+    
+    if(loading){
+        return <Loading></Loading>
+    }
 
     if(user){
         return children;

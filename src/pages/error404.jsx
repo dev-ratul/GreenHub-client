@@ -6,7 +6,7 @@ const Error404 = () => {
             {/* Background animation */}
             <div className="absolute inset-0 z-0">
                 <img
-                    src="https://i.ibb.co/s6NmbDf/dark-forest.gif"
+                    src="https://i.postimg.cc/DzLx1YjQ/270055-P5-KT2-M-653.jpg"
                     alt="Creepy Forest"
                     className="w-full h-full object-cover opacity-30"
                 />
@@ -19,16 +19,16 @@ const Error404 = () => {
             <div className="z-20 text-center px-6">
                 <h1 className="text-7xl font-extrabold animate-pulse drop-shadow-xl">404</h1>
                 <h2 className="text-3xl md:text-4xl font-bold mt-4 text-white drop-shadow-lg">
-                    তুমি এক ভুল জগতে প্রবেশ করেছো...
+                    You made a mistake...
                 </h2>
                 <p className="mt-4 text-gray-300 text-lg">
-                    এখানে কিছুই নেই... শুধু অন্ধকার আর নিঃস্তব্ধতা। তাড়াতাড়ি ফিরে যাও...
+                    There's nothing to see here... only darkness and silence. Go back quickly...
                 </p>
                 <a
                     href="/"
                     className="inline-block mt-6 px-6 py-3 bg-red-700 text-white font-semibold rounded-lg shadow-md hover:bg-red-800 transition duration-300"
                 >
-                    ⛔ ফিরে যাও হোমপেজে
+                    ⛔ Return to homepage
                 </a>
 
                 {/* Creepy image */}

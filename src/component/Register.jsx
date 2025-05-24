@@ -1,10 +1,11 @@
 import React, { use, useState } from "react";
-import { Link } from "react-router";
+import { Link, Navigate } from "react-router";
 import { toast, Toaster } from "react-hot-toast";
 import { AuthContex } from "../Provider/AuthProvider";
+import { FcGoogle } from "react-icons/fc";
 
 const Register = () => {
-  const { register, profileUpdate } = use(AuthContex);
+  const { register, profileUpdate, googleLogin } = use(AuthContex);
   const [error, setError, setUser] = useState("");
 
   const handleRegister = (e) => {
@@ -46,9 +47,23 @@ const Register = () => {
         console.log(err);
       });
 
+    
+
     // Reset the form
     form.reset();
   };
+
+  const handleGoogleLogin = () => {
+      googleLogin()
+        .then((result) => {
+          console.log(result);
+          toast.success(`🎉 Google login complete.`);
+          Navigate("/");
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    };
 
   return (
     <div className="min-h-screen bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 flex items-center justify-center px-4">
@@ -95,6 +110,11 @@ const Register = () => {
           >
             Register
           </button>
+          <div className="text-center">
+            <button onClick={handleGoogleLogin} className="cursor-pointer my-3">
+              <FcGoogle size={30} />
+            </button>
+          </div>
         </form>
 
         <div className="mt-4 text-center">
