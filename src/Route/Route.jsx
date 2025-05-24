@@ -86,7 +86,7 @@ const route = createBrowserRouter([
   {
     path: '/edit/:id',
     element:<EditPage></EditPage>,
-    loader: ()=> fetch('http://localhost:3000/all-tips')
+    loader: ({params})=> fetch(`http://localhost:3000/all-tips/${params.id}`)
   }
  
 ]);
