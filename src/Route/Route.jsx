@@ -31,12 +31,12 @@ const route = createBrowserRouter([
           {
             index: true,
             Component: FeaturedGardeners,
-            loader: () => fetch("http://localhost:3000/active-gardens"),
+            loader: () => fetch("https://gardening-community-and-resource-hub-server.vercel.app/active-gardens"),
           },
           {
             path: "/topTandingTips",
             element: <TopTansingTips></TopTansingTips>,
-            loader: () => fetch("http://localhost:3000/topTrendingTips"),
+            loader: () => fetch("https://gardening-community-and-resource-hub-server.vercel.app/topTrendingTips"),
           },
           {
             path:'/gardeninggtools-section',
@@ -61,7 +61,7 @@ const route = createBrowserRouter([
     path: "/exploreGardenars",
     element: <ExploreGarden></ExploreGarden>,
     errorElement: <Error404></Error404>,
-    loader: ()=>fetch('http://localhost:3000/all-tips')
+    loader: ()=>fetch('https://gardening-community-and-resource-hub-server.vercel.app/all-tips')
   },
   //  4th
   {
@@ -84,28 +84,28 @@ const route = createBrowserRouter([
     path: "/browser-tips",
     element: <BrowserTips></BrowserTips>,
     errorElement: <Error404></Error404>,
-    loader: () => fetch("http://localhost:3000/tips"),
+    loader: () => fetch("https://gardening-community-and-resource-hub-server.vercel.app/tips"),
   },
   // 6th
   {
     path: "/tips-detail-page/:id",
     element: <PrivateRoute><TipsDetailPage></TipsDetailPage></PrivateRoute>,
     errorElement: <Error404></Error404>,
-    loader: () => fetch("http://localhost:3000/tips"),
+    loader: () => fetch("https://gardening-community-and-resource-hub-server.vercel.app/tips"),
   },
   // 7th
   {
     path: '/my-tips',
     element: <PrivateRoute><MyTips></MyTips></PrivateRoute>,
     errorElement: <Error404></Error404>,
-    loader: ()=> fetch('http://localhost:3000/all-tips')
+    loader: ()=> fetch('https://gardening-community-and-resource-hub-server.vercel.app/all-tips')
   },
   // 8th
   {
     path: '/edit/:id',
     element:<EditPage></EditPage>,
     errorElement: <Error404></Error404>,
-    loader: ({params})=> fetch(`http://localhost:3000/all-tips/${params.id}`)
+    loader: ({params})=> fetch(`https://gardening-community-and-resource-hub-server.vercel.app/all-tips/${params.id}`)
   }
  
 ]);

@@ -22,7 +22,7 @@ const ShareAGardenTips = () => {
     status: "Public",
     age: "",
     gender: "",
-    experience: ""
+    experience: "",
   });
 
   const handleChange = (e) => {
@@ -36,16 +36,19 @@ const ShareAGardenTips = () => {
     const dataToSend = {
       ...formData,
       userEmail: user.email,
-      userName: user.displayName
+      userName: user.displayName,
     };
 
-    fetch("http://localhost:3000/tips", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json"
-      },
-      body: JSON.stringify(dataToSend)
-    })
+    fetch(
+      "https://gardening-community-and-resource-hub-server.vercel.app/tips",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(dataToSend),
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         Swal.fire({
@@ -53,7 +56,7 @@ const ShareAGardenTips = () => {
           icon: "success",
           title: "🌱 Your tip has been shared successfully!",
           showConfirmButton: false,
-          timer: 1800
+          timer: 1800,
         });
       });
 
@@ -67,7 +70,7 @@ const ShareAGardenTips = () => {
       status: "Public",
       age: "",
       gender: "",
-      experience: ""
+      experience: "",
     });
   };
 

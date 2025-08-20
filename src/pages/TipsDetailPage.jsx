@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useLoaderData, useParams, useNavigate } from "react-router";
 import { IoArrowBackCircleSharp } from "react-icons/io5";
+import { FaHeart } from "react-icons/fa"; // Like icon
 
 const TipsDetailPage = () => {
   const [user, setUser] = useState({});
+  const [likes, setLikes] = useState(0); // Like count
   const data = useLoaderData();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -24,6 +26,10 @@ const TipsDetailPage = () => {
     const mainData = data.find((newData) => newData._id == id);
     setUser(mainData);
   }, [data, id]);
+
+  const handleLike = () => {
+    setLikes((prev) => prev + 1);
+  };
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
@@ -64,6 +70,17 @@ const TipsDetailPage = () => {
           <span className="bg-green-600 text-white font-bold text-sm px-4 py-1 rounded-full animate-pulse">
             🌱 Status: {status}
           </span>
+        </div>
+
+        {/* Like Button */}
+        <div className="flex justify-center mt-6">
+          <button
+            onClick={handleLike}
+            className="flex items-center gap-2 bg-pink-100 text-pink-700 px-4 py-2 rounded-full hover:bg-pink-200 transition font-semibold"
+          >
+            <FaHeart className="text-pink-600" />
+            Like ({likes})
+          </button>
         </div>
 
         <p className="text-gray-700 leading-relaxed text-lg text-justify">

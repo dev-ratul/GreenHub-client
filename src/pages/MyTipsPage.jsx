@@ -35,7 +35,7 @@ const MyTipsPage = ({ myTips }) => {
     }).then((result) => {
       if (result.isConfirmed) {
         // Step 1: API call
-        fetch(`http://localhost:3000/all-tips/${id}`, {
+        fetch(`https://gardening-community-and-resource-hub-server.vercel.app/all-tips/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

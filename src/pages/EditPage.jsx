@@ -46,7 +46,7 @@ const EditPage = () => {
     const finalData = { ...formData, userEmail, userName };
     console.log(finalData);
 
-    fetch(`http://localhost:3000/all-tips/${_id}`, {
+    fetch(`https://gardening-community-and-resource-hub-server.vercel.app/all-tips/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",

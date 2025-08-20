@@ -41,7 +41,7 @@ const EditPage = () => {
     // TODO: API call or state update here
 
     
-fetch(`http://localhost:3000/all-tips/${_id}`), {
+fetch(`https://gardening-community-and-resource-hub-server.vercel.app/all-tips/${_id}`), {
   method: 'PUT',
   headers: {
     'Content-Type': 'application/json'
